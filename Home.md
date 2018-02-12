@@ -16,7 +16,9 @@ This project develops microservices based on API First Design, targeting Raspber
 
 5. [**IoT.Starter.Pi.Compose**](https://github.com/josemotta/IoT.Starter.Pi.Thing/wiki/5.-IoT.Starter.Pi.Compose): At Raspberry Pi side, running each container separately is still somewhat time consuming. Taking `Thing` a step further, docker-composer `up` is used to load images, create containers, establish relationships, and run them all.
 
-After each change on the [API](https://app.swaggerhub.com/apis/motta/home), SwaggerHub automatically generates updated code for `home-web` with corresponding web service infrastructure. The solution builds fast and efficiently at a speedy x64 machine equipped with Windows 10 and Visual Studio 2017. The docker-compose `build` command follows the steps from each `dockerfile`, generating the following docker images that are finally pushed to DockerHub registry:
+After each change on the [API](https://app.swaggerhub.com/apis/motta/home), SwaggerHub automatically generates updated code for `home-web` with corresponding web service infrastructure. The solution builds fast and efficiently at a speedy x64 machine equipped with Windows 10 and Visual Studio 2017.
+
+The docker-compose `build` command orchestrates each `dockerfile`, generating the following docker images that are finally pushed to DockerHub registry:
 
 - [nginx-proxy](https://hub.docker.com/r/josemottalopes/nginx-proxy/)
 - [home-web](https://hub.docker.com/r/josemottalopes/home-web/) (or [home-web-ir](https://hub.docker.com/r/josemottalopes/home-web-ir/))
