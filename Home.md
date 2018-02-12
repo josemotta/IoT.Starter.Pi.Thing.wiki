@@ -16,18 +16,13 @@ This project develops microservices based on API First Design, targeting Raspber
 
 5. [**IoT.Starter.Pi.Compose**](https://github.com/josemotta/IoT.Starter.Pi.Thing/wiki/5.-IoT.Starter.Pi.Compose): At Raspberry Pi side, running each container separately is still somewhat time consuming. Taking `Thing` a step further, docker-composer `up` is used to load images, create containers, establish relationships, and run them all.
 
-
-After each change on the [API](https://app.swaggerhub.com/apis/motta/home), SwaggerHub automatically generates updated code for `home-web` with corresponding web service infrastructure. The `Thing` has also `home-ui` and `nginx-proxy` images, handling respectively user interface and SSL security. They all run in separate docker containers, cooperating and sharing common resources with a host powered by Raspberry Pi with Linux & .NET Core. 
-
-The solution builds fast and efficiently at a speedy x64 machine equipped with Windows 10 and Visual Studio 2017. The docker-compose `build` command follows the steps from each `dockerfile`, generating the following docker images that are finally pushed to DockerHub registry:
+After each change on the [API](https://app.swaggerhub.com/apis/motta/home), SwaggerHub automatically generates updated code for `home-web` with corresponding web service infrastructure. The solution builds fast and efficiently at a speedy x64 machine equipped with Windows 10 and Visual Studio 2017. The docker-compose `build` command follows the steps from each `dockerfile`, generating the following docker images that are finally pushed to DockerHub registry:
 
 - [nginx-proxy](https://hub.docker.com/r/josemottalopes/nginx-proxy/)
 - [home-web](https://hub.docker.com/r/josemottalopes/home-web/) (or [home-web-ir](https://hub.docker.com/r/josemottalopes/home-web-ir/))
 - [home-ui](https://hub.docker.com/r/josemottalopes/home-ui/)
 
-At Raspberry Pi, running each container manually is somewhat time consuming. Taking  `IoT.Starter.Pi.Thing` a step further with docker-composer `up` command, the same `docker-compose.yml` file, used at `build` phase by x64 machine, is reused to load images, create containers, establish their relationships, and run them all. This time at Raspberry Pi side.
-
-The code keep evolving `IoT.Starter.Pi.Thing` embryos through an open API and IoT starter.
+At Raspberry Pi side, the docker-composer `up` command manage to load images, create containers, establish their relationships, and run them all.
 
 ## IOT STARTER
 
